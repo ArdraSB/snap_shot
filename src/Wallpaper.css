@@ -1,0 +1,663 @@
+.wallpaper-store-page {
+  min-height: 100vh;
+}
+
+.wallpaper-store-page .wallpaper-wordmark {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wallpaper-store-page .main-nav a,
+.wallpaper-store-page .main-nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b8beb8;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color .2s;
+}
+
+.wallpaper-store-page .main-nav a:hover,
+.wallpaper-store-page .main-nav button:hover {
+  color: var(--green);
+}
+
+.wallpaper-store-page .site-footer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b4bdb5;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.wallpaper-store-page .site-footer button:hover {
+  color: var(--green);
+}
+
+.wallpaper-store-hero {
+  min-height: 310px;
+  padding: 46px clamp(22px, 5.2vw, 82px);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.wallpaper-store-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.wallpaper-store-copy h1 {
+  margin: 0;
+  font-size: clamp(42px, 5.5vw, 74px);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+
+.wallpaper-store-copy h1 em {
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.wallpaper-store-copy > p {
+  max-width: 350px;
+  margin: 19px 0 22px;
+  color: #aab1ab;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wallpaper-preview-heading h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.wallpaper-preview-heading h2 em {
+  color: var(--purple);
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.wallpaper-preview-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wallpaper-preview-tools > p {
+  max-width: 350px;
+  margin: 0;
+  color: #a5aea6;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.wallpaper-size-picker {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.wallpaper-size-picker button {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a5aea6;
+  font-size: 9px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.wallpaper-size-picker button:hover,
+.wallpaper-size-picker button.active {
+  background: rgba(128, 214, 173, .16);
+  color: var(--green);
+}
+
+.wallpaper-order-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid rgba(128, 214, 173, .65);
+  border-radius: 999px;
+  background: rgba(128, 214, 173, .07);
+  color: #effbf4;
+  font-size: 10px;
+  text-align: left;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+  cursor: pointer;
+}
+
+.wallpaper-order-button span {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.wallpaper-order-button:hover {
+  border-color: var(--green);
+  background: rgba(128, 214, 173, .15);
+}
+
+.wallpaper-order-button-empty,
+.wallpaper-order-button-empty:hover {
+  border-color: rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .025);
+  color: #858f87;
+  cursor: not-allowed;
+}
+
+.wallpaper-preview-section {
+  padding: 27px clamp(22px, 5.2vw, 82px) 25px;
+  scroll-margin-top: 20px;
+}
+
+.wallpaper-preview-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0;
+  scroll-margin-top: 25px;
+}
+
+.wallpaper-preview-heading h2 {
+  margin-top: 9px;
+}
+
+.wallpaper-phone-scroller {
+  display: flex;
+  gap: clamp(20px, 4vw, 54px);
+  overflow-x: auto;
+  padding: 28px 0 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgba(128, 214, 173, .55) rgba(255, 255, 255, .08);
+  scrollbar-width: thin;
+}
+
+.wallpaper-phone-item {
+  flex: 0 0 208px;
+  scroll-snap-align: center;
+}
+
+.wallpaper-phone-item-pack {
+  flex-basis: 430px;
+}
+
+.wallpaper-phone-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.wallpaper-preview-screens {
+  position: relative;
+}
+
+.wallpaper-preview-screens-pack {
+  display: flex;
+  justify-content: center;
+}
+
+.wallpaper-phone {
+  position: relative;
+  padding: 7px;
+  border: 1px solid #49534d;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #303a34, #111714 62%, #303a34);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .33);
+  transition: transform .25s;
+}
+
+.wallpaper-preview-screens-pack .wallpaper-phone {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 30px 4px 4px 30px;
+}
+
+.wallpaper-preview-screens-pack .wallpaper-phone + .wallpaper-phone {
+  border-left: 0;
+  border-radius: 4px 30px 30px 4px;
+}
+
+.wallpaper-preview-screens-pack .wallpaper-phone-screen {
+  border-radius: 24px 3px 3px 24px;
+}
+
+.wallpaper-preview-screens-pack .wallpaper-phone + .wallpaper-phone .wallpaper-phone-screen {
+  border-radius: 3px 24px 24px 3px;
+}
+
+.wallpaper-phone-item:hover .wallpaper-phone {
+  transform: translateY(-5px);
+}
+
+.wallpaper-screen-size-compact .wallpaper-phone-item {
+  flex-basis: 164px;
+}
+
+.wallpaper-screen-size-compact .wallpaper-phone-screen {
+  height: 286px;
+}
+
+.wallpaper-screen-size-large .wallpaper-phone-item {
+  flex-basis: 250px;
+}
+
+.wallpaper-screen-size-compact .wallpaper-phone-item-pack {
+  flex-basis: 340px;
+}
+
+.wallpaper-screen-size-large .wallpaper-phone-item-pack {
+  flex-basis: 500px;
+}
+
+.wallpaper-screen-size-large .wallpaper-phone-screen {
+  height: 430px;
+}
+
+.wallpaper-phone-screen {
+  position: relative;
+  height: 365px;
+  overflow: hidden;
+  border-radius: 27px;
+  background: #18201b;
+}
+
+.wallpaper-phone-screen::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, .22), transparent 32%, transparent 65%, rgba(0, 0, 0, .2));
+  content: '';
+  pointer-events: none;
+}
+
+.wallpaper-phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wallpaper-phone-camera {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  left: 50%;
+  width: 55px;
+  height: 14px;
+  border-radius: 99px;
+  background: #090c0a;
+  transform: translateX(-50%);
+}
+
+.wallpaper-pack-number {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  left: 15px;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  color: white;
+  font-size: 9px;
+}
+
+.wallpaper-pack-label {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .55);
+  color: white;
+  font-size: 7px;
+  letter-spacing: .12em;
+}
+
+.wallpaper-phone-time,
+.wallpaper-phone-date,
+.wallpaper-phone-dock {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  color: white;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+}
+
+.wallpaper-phone-time {
+  top: 56px;
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -.05em;
+}
+
+.wallpaper-phone-date {
+  top: 101px;
+  font-size: 7px;
+  letter-spacing: .15em;
+}
+
+.wallpaper-phone-dock {
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.wallpaper-phone-dock i {
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 8px;
+  background: rgba(245, 248, 245, .3);
+  backdrop-filter: blur(7px);
+}
+
+.wallpaper-phone-2 {
+  border-color: #675f58;
+  background: linear-gradient(145deg, #5c534c, #191714 62%, #5c534c);
+}
+
+.wallpaper-phone-3 {
+  border-color: #5e5a70;
+  background: linear-gradient(145deg, #4a4659, #141319 62%, #4a4659);
+}
+
+.wallpaper-phone-4 {
+  border-color: #65756a;
+  background: linear-gradient(145deg, #53665a, #141a16 62%, #53665a);
+}
+
+.wallpaper-phone-caption {
+  padding: 12px 2px 0;
+}
+
+.wallpaper-phone-product-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wallpaper-phone-product-heading > div {
+  display: grid;
+  gap: 5px;
+}
+
+.wallpaper-phone-product-heading span {
+  color: #929d94;
+  font-size: 7px;
+  letter-spacing: .1em;
+}
+
+.wallpaper-phone-product-heading .wallpaper-download-meta {
+  color: #929d94;
+  font-size: 7px;
+}
+
+.wallpaper-phone-item:nth-child(3n + 1) .wallpaper-phone-product-heading span {
+  color: var(--green);
+}
+
+.wallpaper-phone-item:nth-child(3n + 2) .wallpaper-phone-product-heading span {
+  color: var(--purple);
+}
+
+.wallpaper-phone-item:nth-child(3n) .wallpaper-phone-product-heading span {
+  color: var(--amber);
+}
+
+.wallpaper-phone-product-heading strong {
+  color: #e5ebe5;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wallpaper-phone-product-heading > strong {
+  color: var(--green);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.wallpaper-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #89948b;
+  font-size: 8px;
+  letter-spacing: .16em;
+}
+
+.wallpaper-scroll-hint span {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.wallpaper-fullscreen {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 24px;
+  background: rgba(0, 0, 0, .94);
+  backdrop-filter: blur(12px);
+}
+
+.wallpaper-fullscreen figure {
+  display: flex;
+  max-width: min(90vw, 1000px);
+  max-height: 88vh;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.wallpaper-fullscreen-pack {
+  gap: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.wallpaper-fullscreen-pack figure {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: min(44vw, 500px);
+}
+
+.wallpaper-fullscreen figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.wallpaper-fullscreen figcaption {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  color: #f3f0eb;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+.wallpaper-fullscreen figcaption span {
+  align-self: center;
+  color: var(--green);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+
+.wallpaper-fullscreen-close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .wallpaper-preview-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wallpaper-preview-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .wallpaper-store-page .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .wallpaper-store-page .main-nav a,
+  .wallpaper-store-page .main-nav button {
+    font-size: 9px;
+  }
+
+  .wallpaper-store-hero {
+    grid-template-columns: 1fr;
+    padding: 35px 18px 27px;
+  }
+
+  .wallpaper-store-copy h1 {
+    font-size: clamp(43px, 12vw, 60px);
+  }
+
+  .wallpaper-store-copy > p {
+    max-width: 300px;
+    font-size: 11px;
+  }
+
+  .wallpaper-preview-section {
+    padding: 22px 17px 24px;
+  }
+
+  .wallpaper-preview-heading {
+    padding: 0;
+  }
+
+  .wallpaper-phone-scroller {
+    gap: 18px;
+    padding: 24px 0 20px;
+  }
+
+  .wallpaper-phone-item {
+    flex-basis: 185px;
+  }
+
+  .wallpaper-phone-item-pack {
+    flex-basis: 380px;
+  }
+
+  .wallpaper-screen-size-compact .wallpaper-phone-item {
+    flex-basis: 155px;
+  }
+
+  .wallpaper-screen-size-compact .wallpaper-phone-item-pack {
+    flex-basis: 320px;
+  }
+
+  .wallpaper-screen-size-large .wallpaper-phone-item {
+    flex-basis: 220px;
+  }
+
+  .wallpaper-screen-size-large .wallpaper-phone-item-pack {
+    flex-basis: 440px;
+  }
+
+  .wallpaper-phone-screen {
+    height: 330px;
+  }
+
+  .wallpaper-screen-size-compact .wallpaper-phone-screen {
+    height: 268px;
+  }
+
+  .wallpaper-screen-size-large .wallpaper-phone-screen {
+    height: 380px;
+  }
+
+  .wallpaper-preview-tools {
+    align-items: start;
+  }
+
+  .wallpaper-preview-tools > p {
+    max-width: 230px;
+  }
+
+  .wallpaper-fullscreen figcaption {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .wallpaper-fullscreen-pack {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 55px;
+  }
+
+  .wallpaper-fullscreen-pack figure {
+    flex: 0 0 auto;
+    max-width: min(90vw, 500px);
+  }
+
+  .wallpaper-fullscreen-pack figure img {
+    max-height: 38vh;
+  }
+
+}

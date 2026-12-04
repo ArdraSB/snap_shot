@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 import PresetPage from './Preset.jsx';
+import WallpaperPage, { wallpapers } from './Wallpaper.jsx';
 
 // Keep these paths aligned with the images in your public folder.
 // Example: public/gallery/photo-01.jpg -> /gallery/photo-01.jpg
@@ -47,7 +48,7 @@ const photos = [
 const links = {
   instagram: 'https://www.instagram.com/_snap._.shot/',
   youtube: 'https://www.youtube.com/@snap_shot_edits',
-  gumroad: 'https://YOURNAME.gumroad.com/',
+  mintlink: 'https://mintlink.in/c/snap_shot',
   whatsapp: 'https://wa.me/7907008629',
   email: 'mailto:shajardra15@gmail.com',
 };
@@ -69,7 +70,9 @@ export default function App() {
   const [lightboxPhotos, setLightboxPhotos] = useState(photos);
   const [wallpaperIndex, setWallpaperIndex] = useState(0);
   const [currentPage, setCurrentPage] = useState(
-    () => window.location.hash === '#presets' ? 'presets' : 'home'
+    () => window.location.hash === '#presets'
+      ? 'presets'
+      : window.location.hash === '#wallpaper-store' ? 'wallpapers' : 'home'
   );
 
   const filteredPhotos = useMemo(
@@ -87,14 +90,27 @@ export default function App() {
     setCurrentPage('presets');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  const showWallpapers = () => {
+    if (window.location.hash !== '#wallpaper-store') {
+      window.history.pushState(
+        { ...(window.history.state || {}), snapshotWallpaperEntry: true },
+        '',
+        `${window.location.pathname}${window.location.search}#wallpaper-store`
+      );
+    }
+    setCurrentPage('wallpapers');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const showPortfolio = () => {
-    if (window.history.state && window.history.state.snapshotPresetEntry) {
+    if (window.history.state && (
+      window.history.state.snapshotPresetEntry || window.history.state.snapshotWallpaperEntry
+    )) {
       window.history.back();
       return;
     }
 
     setCurrentPage('home');
-    if (window.location.hash === '#presets') {
+    if (window.location.hash === '#presets' || window.location.hash === '#wallpaper-store') {
       window.history.replaceState(
         window.history.state,
         '',
@@ -103,7 +119,6 @@ export default function App() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const wallpapers = [photos[0], photos[19], photos[13], photos[30], photos[28]];
   const brandPhotos = [photos[24], photos[5], photos[3], photos[1]];
   const showPhoto = (photo, collection = photos) => {
     setLightboxPhotos(collection);
@@ -144,7 +159,11 @@ export default function App() {
 
   useEffect(() => {
     const handleHistoryChange = () => {
-      setCurrentPage(window.location.hash === '#presets' ? 'presets' : 'home');
+      setCurrentPage(
+        window.location.hash === '#presets'
+          ? 'presets'
+          : window.location.hash === '#wallpaper-store' ? 'wallpapers' : 'home'
+      );
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', handleHistoryChange);
@@ -154,6 +173,9 @@ export default function App() {
   if (currentPage === 'presets') {
     return <PresetPage onBack={showPortfolio} />;
   }
+  if (currentPage === 'wallpapers') {
+    return <WallpaperPage onBack={showPortfolio} />;
+  }
 
   return (
     <main className="snapshot-site" id="top">
@@ -162,7 +184,11 @@ export default function App() {
           <img className="wordmark-logo" src={`${import.meta.env.BASE_URL}watermark/site-logo.png`} alt="Snap-shot" />
         </a>
         <nav className="main-nav">
-          <a href="#gallery">Gallery</a><a href="#brand">Brand work</a><a href="#wallpapers">Wallpapers</a>
+          <a href="#gallery">Gallery</a><a href="#brand">Brand work</a>
+          <a href="#wallpaper-store" onClick={(event) => {
+            event.preventDefault();
+            showWallpapers();
+          }}>Wallpapers</a>
           <a href="#presets" onClick={(event) => {
             event.preventDefault();
             showPresets();
@@ -226,8 +252,11 @@ export default function App() {
         <div className="wallpaper-heading">
           <div className="section-topline"><span>03 / TAKE A LITTLE BEAUTY WITH YOU</span></div>
           <h2>Mobile <em>Wallpapers</em></h2>
-          <p>Handpicked wallpapers for your screens.<br />Available for free download.</p>
-          {/* <a className="outline-button" href="#gallery">View all <span>↗</span></a> */}
+          <p>Handpicked moments for your screen.<br />Explore wallpapers from the collection.</p>
+          <a className="outline-button" href="#wallpaper-store" onClick={(event) => {
+            event.preventDefault();
+            showWallpapers();
+          }}>Shop wallpapers <span>↗</span></a>
         </div>
         <div className="wallpaper-carousel">
           <button className="carousel-arrow" onClick={() => setWallpaperIndex((wallpaperIndex - 1 + wallpapers.length) % wallpapers.length)} aria-label="Previous wallpaper">‹</button>
@@ -248,10 +277,7 @@ export default function App() {
           <h2>Bring the mood <em>to your photos</em></h2>
           <p>Get the presets I use to shape my signature colors and create a consistent look for your own photos.</p>
           {/* <a className="outline-button" href={links.gumroad} target="_blank" rel="noreferrer">Explore my presets <span>↗</span></a> */}
-          <a href="#presets" className="outline-button" onClick={(event) => {
-            event.preventDefault();
-            showPresets();
-          }}>
+          <a href={links.mintlink} target="_blank" rel="noreferrer" className="outline-button">
             Explore my presets <span>↗</span>
           </a>
         </div>
@@ -271,9 +297,9 @@ export default function App() {
             <SocialLink type="instagram" href={links.instagram} label="Instagram" />
             <SocialLink type="youtube" href={links.youtube} label="YouTube" />
             <SocialLink type="whatsapp" href={links.whatsapp} label="WhatsApp" />
-            <a className="social-icon text-social" href={links.gumroad} target="_blank" rel="noreferrer" aria-label="Gumroad">G</a>
+            <a className="social-icon text-social" href={links.mintlink} target="_blank" rel="noreferrer" aria-label="Mintlink">M</a>
           </div>
-          <div className="footer-nav"><a href="#gallery">Photography</a><a href="#brand">Editing</a><a href={links.gumroad} target="_blank" rel="noreferrer">Presets</a><a href="#contact">Contact</a></div>
+          <div className="footer-nav"><a href="#gallery">Photography</a><a href="#brand">Editing</a><a href={links.mintlink} target="_blank" rel="noreferrer">Presets</a><a href="#contact">Contact</a></div>
         </div>
       </section>
 

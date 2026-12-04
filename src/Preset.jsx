@@ -14,7 +14,8 @@ export const presets = [
     rawImage: `${import.meta.env.BASE_URL}Preset/Raw-1.jpg`,
     editImage: `${import.meta.env.BASE_URL}Preset/Edit-1.jpg`,
     includes: 'Lightroom mobile preset',
-    checkoutUrl: 'https://YOUR-CHECKOUT-LINK-1',
+    checkoutUrl: `${import.meta.env.BASE_URL}resource/Vividnature_preset.zip`,
+    download: true,
   },
   {
     id: 'Vintage Film / Film Tone',
@@ -22,11 +23,25 @@ export const presets = [
     subtitle: 'Soft analog tones for timeless lifestyle photography.',
     description:
       'Elevate your everyday photos with a timeless, nostalgic aesthetic. This preset softens harsh contrast, adds a subtle film grain texture, and gently mutes greens for an authentic, analog look. Designed to enhance skin tones and maintain natural brightness, it gives your images a warm, effortless storytelling vibe—perfect for lifestyle, portrait, and outdoor shots.',
-    price: '₹199',
+    price: '₹49',
     rawImage: `${import.meta.env.BASE_URL}Preset/Raw-2.jpg`,
     editImage: `${import.meta.env.BASE_URL}Preset/Edit-2.jpg`,
     includes: 'Lightroom mobile preset',
-    checkoutUrl: 'https://YOUR-CHECKOUT-LINK-2',
+    checkoutUrl: 'https://mintlink.in/m/vintage-film-analog-lightroom-preset-68d97e16',
+    download: false,
+  },
+  {
+    id: 'Paddy & Mist / Moody Greens',
+    name: 'Paddy & Mist / Moody Greens',
+    subtitle: 'Cool Daylight & Deep Shadow Landscape Preset.',
+    description:
+    'Cools bright skies and deepens shadows for crisp contrast in wetlands, water, and rural daylight—keeping greens and reflections natural without oversaturation.',
+    price: '₹49',
+    rawImage: `${import.meta.env.BASE_URL}Preset/Raw-3.jpg`,
+    editImage: `${import.meta.env.BASE_URL}Preset/Edit-3.jpg`,
+    includes: 'Lightroom mobile preset',
+    checkoutUrl:'https://mintlink.in/m/paddy-lush-green-field-lightroom-preset-b91fe1b8',
+    download: false,
   },
 ];
 
@@ -82,7 +97,7 @@ function BeforeAfterSlider({ preset }) {
 
 function PresetCard({ preset, index }) {
   const hasCheckoutLink =
-    preset.checkoutUrl &&
+    typeof preset.checkoutUrl === 'string' &&
     !preset.checkoutUrl.includes('YOUR-CHECKOUT-LINK');
 
   return (
@@ -126,10 +141,11 @@ function PresetCard({ preset, index }) {
           <a
             className="preset-buy-button"
             href={preset.checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            download={preset.download ? true : undefined}
+            target={preset.download ? undefined : '_blank'}
+            rel={preset.download ? undefined : 'noopener noreferrer'}
           >
-            Get this preset <span>↗</span>
+            {preset.download ? 'Download preset' : 'Get this preset'} <span>↗</span>
           </a>
         ) : (
           <button
