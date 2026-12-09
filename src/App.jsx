@@ -3,6 +3,20 @@ import './App.css';
 import PresetPage from './Preset.jsx';
 import WallpaperPage, { wallpapers } from './Wallpaper.jsx';
 
+const wallpaperPhotos = wallpapers.flatMap((wallpaper) =>
+  wallpaper.images.map((image) => ({
+    image: image.src,
+    alt: image.alt,
+    category: 'Wallpaper',
+  }))
+);
+
+const pageForHash = (hash) => {
+  if (['#presets', '#preset-products', '#preset-info'].includes(hash)) return 'presets';
+  if (['#wallpaper-store', '#wallpaper-collection', '#wallpaper-preview'].includes(hash)) return 'wallpapers';
+  return 'home';
+};
+
 // Keep these paths aligned with the images in your public folder.
 // Example: public/gallery/photo-01.jpg -> /gallery/photo-01.jpg
 const photos = [
@@ -69,11 +83,7 @@ export default function App() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [lightboxPhotos, setLightboxPhotos] = useState(photos);
   const [wallpaperIndex, setWallpaperIndex] = useState(0);
-  const [currentPage, setCurrentPage] = useState(
-    () => window.location.hash === '#presets'
-      ? 'presets'
-      : window.location.hash === '#wallpaper-store' ? 'wallpapers' : 'home'
-  );
+  const [currentPage, setCurrentPage] = useState(() => pageForHash(window.location.hash));
 
   const filteredPhotos = useMemo(
     () => category === 'All' ? photos : photos.filter((photo) => photo.category === category),
@@ -159,11 +169,7 @@ export default function App() {
 
   useEffect(() => {
     const handleHistoryChange = () => {
-      setCurrentPage(
-        window.location.hash === '#presets'
-          ? 'presets'
-          : window.location.hash === '#wallpaper-store' ? 'wallpapers' : 'home'
-      );
+      setCurrentPage(pageForHash(window.location.hash));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', handleHistoryChange);
@@ -202,12 +208,18 @@ export default function App() {
         <div className="hero-copy">
           <div className="eyebrow"><span /> VISUAL JOURNAL / 001</div>
           <h1>Moments<br />That Tell <em>Stories</em></h1>
-          <p>Hi, I'm a photographer & visual creator, capturing nature's beauty, travel stories and brand moments that inspire.</p>
+          <p className="hero-invitation">
+            Browse my captures, wander into a story, and <em>take a little beauty with you.</em>
+            <span>I hope you find something you love.</span>
+          </p>
           <div className="hero-socials">
             <SocialLink type="youtube" href={links.youtube} label="YouTube" />
             <SocialLink type="instagram" href={links.instagram} label="Instagram" />
             <SocialLink type="whatsapp" href={links.whatsapp} label="WhatsApp" />
-            <a className="mini-social" href={links.gumroad} target="_blank" rel="noreferrer">Presets store</a>
+            <a className="mini-social" href="#presets" onClick={(event) => {
+              event.preventDefault();
+              showPresets();
+            }}>Presets store</a>
           </div>
           {/* <a className="text-link" href="#gallery"><span className="round-arrow">↘</span> Explore my work</a> */}
         </div>
@@ -259,14 +271,14 @@ export default function App() {
           }}>Shop wallpapers <span>↗</span></a>
         </div>
         <div className="wallpaper-carousel">
-          <button className="carousel-arrow" onClick={() => setWallpaperIndex((wallpaperIndex - 1 + wallpapers.length) % wallpapers.length)} aria-label="Previous wallpaper">‹</button>
+          <button className="carousel-arrow" onClick={() => setWallpaperIndex((wallpaperIndex - 1 + wallpaperPhotos.length) % wallpaperPhotos.length)} aria-label="Previous wallpaper">‹</button>
           <div className="wallpaper-cards">
             {[-1, 0, 1].map((offset) => {
-              const photo = wallpapers[(wallpaperIndex + offset + wallpapers.length) % wallpapers.length];
-              return <button key={`${photo.image}-${offset}`} className={`wallpaper-card wallpaper-offset-${offset}`} onClick={() => showPhoto(photo, wallpapers)} aria-label={`View wallpaper: ${photo.alt}`}><img src={photo.image} alt={photo.alt} loading="lazy" /><span>SNAPSHOT · WALLPAPER</span></button>;
+              const photo = wallpaperPhotos[(wallpaperIndex + offset + wallpaperPhotos.length) % wallpaperPhotos.length];
+              return <button key={`${photo.image}-${offset}`} className={`wallpaper-card wallpaper-offset-${offset}`} onClick={() => showPhoto(photo, wallpaperPhotos)} aria-label={`View wallpaper: ${photo.alt}`}><img src={photo.image} alt={photo.alt} loading="lazy" /><span>SNAPSHOT · WALLPAPER</span></button>;
             })}
           </div>
-          <button className="carousel-arrow" onClick={() => setWallpaperIndex((wallpaperIndex + 1) % wallpapers.length)} aria-label="Next wallpaper">›</button>
+          <button className="carousel-arrow" onClick={() => setWallpaperIndex((wallpaperIndex + 1) % wallpaperPhotos.length)} aria-label="Next wallpaper">›</button>
         </div>
       </section>
 
@@ -276,8 +288,10 @@ export default function App() {
           <div className="section-topline"><span>04 / MY EDITING LOOK</span></div>
           <h2>Bring the mood <em>to your photos</em></h2>
           <p>Get the presets I use to shape my signature colors and create a consistent look for your own photos.</p>
-          {/* <a className="outline-button" href={links.gumroad} target="_blank" rel="noreferrer">Explore my presets <span>↗</span></a> */}
-          <a href={links.mintlink} target="_blank" rel="noreferrer" className="outline-button">
+          <a href="#presets" onClick={(event) => {
+            event.preventDefault();
+            showPresets();
+          }} className="outline-button">
             Explore my presets <span>↗</span>
           </a>
         </div>
@@ -288,7 +302,7 @@ export default function App() {
         <div className="contact-copy">
           <div className="section-topline"><span>05 / LET'S MAKE SOMETHING</span></div>
           <h2>Let's Create<br /><em>Something Amazing</em></h2>
-          <p>For freelance editing, brand photography or just to say hello.</p>
+          <p>For freelance editing, brand photography.</p>
           <a className="outline-button" href={links.whatsapp} target="_blank" rel="noreferrer">Get in touch <span>↗</span></a>
         </div>
         <div className="contact-links">
@@ -299,7 +313,19 @@ export default function App() {
             <SocialLink type="whatsapp" href={links.whatsapp} label="WhatsApp" />
             <a className="social-icon text-social" href={links.mintlink} target="_blank" rel="noreferrer" aria-label="Mintlink">M</a>
           </div>
-          <div className="footer-nav"><a href="#gallery">Photography</a><a href="#brand">Editing</a><a href={links.mintlink} target="_blank" rel="noreferrer">Presets</a><a href="#contact">Contact</a></div>
+          <div className="footer-nav">
+            <a href="#gallery">Photography</a>
+            <a href="#brand">Editing</a>
+            <a href="#wallpaper-store" onClick={(event) => {
+              event.preventDefault();
+              showWallpapers();
+            }}>Wallpapers</a>
+            <a href="#presets" onClick={(event) => {
+              event.preventDefault();
+              showPresets();
+            }}>Presets</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
       </section>
 

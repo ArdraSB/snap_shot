@@ -45,7 +45,9 @@ img { display: block; max-width: 100%; -webkit-user-drag: none; user-select: non
 .eyebrow span { width: 17px; height: 1px; background: var(--green); }
 .hero h1 { margin: 0; font-size: clamp(38px, 5vw, 70px); line-height: .98; letter-spacing: -.055em; font-weight: 600; }
 h1 em, h2 em { font-family: 'Playfair Display', serif; font-weight: 500; color: var(--purple); }
-.hero-copy > p { max-width: 320px; margin: 19px 0 20px; color: #aab1ab; font-size: 12px; line-height: 1.8; }
+.hero-copy > p { max-width: 345px; margin: 19px 0 20px; color: #c2b9c9; font-size: 13px; line-height: 1.9; }
+.hero-invitation em { color: #d3a9c5; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 1.16em; font-style: italic; }
+.hero-invitation span { display: block; margin-top: 5px; color: var(--green); font-family: "Playfair Display", Georgia, serif; font-size: 1.05em; font-style: italic; }
 .hero-socials { display: flex; align-items: center; gap: 9px; margin-bottom: 22px; }
 .social-icon { width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.19); border-radius: 50%; color: #dce7df; transition: color .2s, border-color .2s, transform .2s; flex: 0 0 auto; }
 .social-icon:hover { color: var(--green); border-color: var(--green); transform: translateY(-2px); }

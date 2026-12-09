@@ -162,6 +162,11 @@ function PresetCard({ preset, index }) {
 }
 
 export default function PresetPage({ onBack }) {
+  const scrollToSection = (event, sectionId) => {
+    event.preventDefault();
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <main className="snapshot-site preset-store-page">
       <header className="site-header">
@@ -182,8 +187,8 @@ export default function PresetPage({ onBack }) {
           aria-label="Preset page navigation"
         >
           <button onClick={onBack}>Portfolio</button>
-          <a href="#preset-products">Shop presets</a>
-          <a href="#preset-info">Details</a>
+          <a href="#preset-products" onClick={(event) => scrollToSection(event, 'preset-products')}>Shop presets</a>
+          <a href="#preset-info" onClick={(event) => scrollToSection(event, 'preset-info')}>Details</a>
         </nav>
 
         <button
@@ -221,6 +226,7 @@ export default function PresetPage({ onBack }) {
           <a
             className="outline-button"
             href="#preset-products"
+            onClick={(event) => scrollToSection(event, 'preset-products')}
           >
             Explore the collection <span>↓</span>
           </a>
