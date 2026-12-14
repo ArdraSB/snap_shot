@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import PresetPage from './Preset.jsx';
 import WallpaperPage, { wallpapers } from './Wallpaper.jsx';
@@ -81,14 +81,59 @@ function SocialLink({ type, href, label }) {
 export default function App() {
   const [category, setCategory] = useState('All');
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [galleryRevealReady, setGalleryRevealReady] = useState(false);
   const [lightboxPhotos, setLightboxPhotos] = useState(photos);
   const [wallpaperIndex, setWallpaperIndex] = useState(0);
   const [currentPage, setCurrentPage] = useState(() => pageForHash(window.location.hash));
+  const galleryRef = useRef(null);
+  const portfolioRef = useRef(null);
 
   const filteredPhotos = useMemo(
     () => category === 'All' ? photos : photos.filter((photo) => photo.category === category),
     [category]
   );
+
+  useEffect(() => {
+    const galleryGrid = galleryRef.current;
+    if (
+      !galleryGrid
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('gallery-tile-visible', entry.isIntersecting);
+        entry.target.classList.toggle('gallery-tile-pending', !entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    setGalleryRevealReady(true);
+    galleryGrid.querySelectorAll('.gallery-tile').forEach((tile) => observer.observe(tile));
+    return () => observer.disconnect();
+  }, [currentPage, filteredPhotos]);
+
+  useEffect(() => {
+    const portfolio = portfolioRef.current;
+    if (
+      !portfolio
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return undefined;
+
+    const revealItems = portfolio.querySelectorAll('.portfolio-scroll-reveal');
+    if (revealItems.length === 0) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('portfolio-scroll-revealed', entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    portfolio.classList.add('portfolio-scroll-reveal-ready');
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [currentPage]);
   const showPresets = () => {
     if (window.location.hash !== '#presets') {
       window.history.pushState(
@@ -184,7 +229,7 @@ export default function App() {
   }
 
   return (
-    <main className="snapshot-site" id="top">
+    <main className="snapshot-site" id="top" ref={portfolioRef}>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Snap-shot home">
           <img className="wordmark-logo" src={`${import.meta.env.BASE_URL}watermark/site-logo.png`} alt="Snap-shot" />
@@ -205,7 +250,7 @@ export default function App() {
       </header>
 
       <section className="hero">
-        <div className="hero-copy">
+        <div className="hero-copy portfolio-scroll-reveal">
           <div className="eyebrow"><span /> VISUAL JOURNAL / 001</div>
           <h1>Moments<br />That Tell <em>Stories</em></h1>
           <p className="hero-invitation">
@@ -223,7 +268,7 @@ export default function App() {
           </div>
           {/* <a className="text-link" href="#gallery"><span className="round-arrow">↘</span> Explore my work</a> */}
         </div>
-        <div className="hero-art" aria-label="Featured photography">
+        <div className="hero-art portfolio-scroll-reveal" aria-label="Featured photography">
           <div className="hero-card card-back card-back-left"><img src={photos[7].image} alt={photos[7].alt} /></div>
           <div className="hero-card card-back card-back-right"><img src={photos[8].image} alt={photos[8].alt} /></div>
           <button className="hero-card card-front" onClick={() => showPhoto(photos[22])} aria-label="View featured sunset photograph"><img src={photos[22].image} alt={photos[22].alt} /></button>
@@ -232,23 +277,29 @@ export default function App() {
       </section>
 
       <section className="gallery-section section-rule" id="gallery">
-        <div className="section-topline"><span>01 / SELECTED FRAMES</span><span>SHOT WITH CURIOSITY</span></div>
-        <div className="section-heading-row">
+        <div className="section-topline portfolio-scroll-reveal"><span>01 / SELECTED FRAMES</span><span>SHOT WITH CURIOSITY</span></div>
+        <div className="section-heading-row portfolio-scroll-reveal">
           <h2>My <em>Gallery</em></h2>
           <div className="filters" aria-label="Filter gallery">
             {['All', 'Ads', 'Nature', 'Travel'].map((item) => <button key={item} className={category === item ? 'filter active' : 'filter'} onClick={() => setCategory(item)}>{item}</button>)}
             <button className="filter shuffle" onClick={() => { setCategory('All'); showPhoto(photos[Math.floor(Math.random() * photos.length)]); }}>↗ Shuffle</button>
           </div>
         </div>
-        <div className="gallery-grid">
-          {filteredPhotos.map((photo, index) => <button className={`gallery-tile tile-${index % 8}`} key={photo.image} onClick={() => showPhoto(photo)} aria-label={`Open ${photo.alt}`}>
+        <div className={`gallery-grid${galleryRevealReady ? ' gallery-grid-reveal-ready' : ''}`} ref={galleryRef}>
+          {filteredPhotos.map((photo, index) => <button
+            className={`gallery-tile tile-${index % 8}${galleryRevealReady ? ' gallery-tile-pending' : ''}`}
+            key={photo.image}
+            style={{ '--tile-reveal-delay': `${(index % 4) * 70}ms` }}
+            onClick={() => showPhoto(photo)}
+            aria-label={`Open ${photo.alt}`}
+          >
             <img src={photo.image} alt={photo.alt} loading="lazy" />
             <span className="tile-overlay"><span>{photo.category}</span><b>↗</b></span>
           </button>)}
         </div>
       </section>
 
-      <section className="brand-section section-rule" id="brand">
+      <section className="brand-section section-rule portfolio-scroll-reveal" id="brand">
         <div className="brand-copy">
           <div className="section-topline"><span>02 / MADE FOR BRANDS</span></div>
           <h2>Brand <em>Work</em></h2>
@@ -260,7 +311,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="wallpaper-section section-rule" id="wallpapers">
+      <section className="wallpaper-section section-rule portfolio-scroll-reveal" id="wallpapers">
         <div className="wallpaper-heading">
           <div className="section-topline"><span>03 / TAKE A LITTLE BEAUTY WITH YOU</span></div>
           <h2>Mobile <em>Wallpapers</em></h2>
@@ -282,7 +333,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="presets-section" id="presets">
+      <section className="presets-section portfolio-scroll-reveal" id="presets">
         <div className="contact-landscape"><img src={photos[15].image} alt="" loading="lazy" /></div>
         <div className="presets-copy">
           <div className="section-topline"><span>04 / MY EDITING LOOK</span></div>
@@ -297,7 +348,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="contact-section" id="contact">
+      <section className="contact-section portfolio-scroll-reveal" id="contact">
         <div className="contact-landscape"><img src={photos[7].image} alt="" loading="lazy" /></div>
         <div className="contact-copy">
           <div className="section-topline"><span>05 / LET'S MAKE SOMETHING</span></div>
@@ -329,7 +380,7 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="site-footer"><span>© {new Date().getFullYear()} SNAPSHOT. MADE WITH FEELING.</span><a href="#top">BACK TO TOP ↑</a></footer>
+      <footer className="site-footer portfolio-scroll-reveal"><span>© {new Date().getFullYear()} SNAPSHOT. MADE WITH FEELING.</span><a href="#top">BACK TO TOP ↑</a></footer>
 
       {selectedPhoto && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => setSelectedPhoto(null)}>
         <button className="lightbox-close" onClick={() => setSelectedPhoto(null)} aria-label="Close photo">×</button>

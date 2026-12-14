@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import './Preset.css';
+import useScrollReveal from './useScrollReveal.js';
 
 // Add new presets here. Each object creates one reusable product card.
 export const presets = [
@@ -101,7 +102,10 @@ function PresetCard({ preset, index }) {
     !preset.checkoutUrl.includes('YOUR-CHECKOUT-LINK');
 
   return (
-    <article className="preset-product-card">
+    <article
+      className="preset-product-card scroll-reveal-item"
+      style={{ '--scroll-reveal-delay': `${(index % 2) * 90}ms` }}
+    >
       <div className="preset-product-image-wrap">
         <BeforeAfterSlider preset={preset} />
 
@@ -162,13 +166,15 @@ function PresetCard({ preset, index }) {
 }
 
 export default function PresetPage({ onBack }) {
+  const pageRef = useScrollReveal();
+
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <main className="snapshot-site preset-store-page">
+    <main className="snapshot-site preset-store-page" ref={pageRef}>
       <header className="site-header">
         <button
           className="wordmark preset-wordmark"
@@ -208,7 +214,7 @@ export default function PresetPage({ onBack }) {
             decoding="async"
           />
         </div>
-        <div className="preset-store-copy">
+        <div className="preset-store-copy scroll-reveal-item">
           <div className="eyebrow">
             <span /> THE SNAPSHOT EDIT / PRESET STORE
           </div>
@@ -238,12 +244,12 @@ export default function PresetPage({ onBack }) {
         className="preset-products-section section-rule"
         id="preset-products"
       >
-        <div className="section-topline">
+        <div className="section-topline scroll-reveal-item">
           <span>01 / THE COLLECTION</span>
           <span>{presets.length} EDITING PRESETS</span>
         </div>
 
-        <div className="preset-products-heading">
+        <div className="preset-products-heading scroll-reveal-item">
           <div className="preset-products-title">
             <h2>
               Find your <em>look.</em>
@@ -274,7 +280,7 @@ export default function PresetPage({ onBack }) {
         className="preset-info-section"
         id="preset-info"
       >
-        <div>
+        <div className="scroll-reveal-item">
           <div className="section-topline">
             <span>02 / BEFORE YOU BUY</span>
           </div>
@@ -284,7 +290,7 @@ export default function PresetPage({ onBack }) {
           </h2>
         </div>
 
-        <div className="preset-info-copy">
+        <div className="preset-info-copy scroll-reveal-item">
           <p>
             Presets are editing starting points, not one-click
             guarantees. Results can vary depending on lighting,
@@ -308,7 +314,7 @@ export default function PresetPage({ onBack }) {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer scroll-reveal-item">
         <span>
           © {new Date().getFullYear()} SNAPSHOT. MADE WITH FEELING.
         </span>

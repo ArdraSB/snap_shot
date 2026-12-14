@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Wallpaper.css';
+import useScrollReveal from './useScrollReveal.js';
 
 export const wallpaperFiles = [
   {
@@ -77,7 +78,10 @@ export function WallpaperPreview({ wallpaper, index, onSelect }) {
   const isPack = wallpaper.images.length > 1;
 
   return (
-    <article className={`wallpaper-phone-item${isPack ? ' wallpaper-phone-item-pack' : ''}`}>
+    <article
+      className={`wallpaper-phone-item scroll-reveal-item${isPack ? ' wallpaper-phone-item-pack' : ''}`}
+      style={{ '--scroll-reveal-delay': `${(index % 4) * 70}ms` }}
+    >
       <button
         className="wallpaper-phone-open"
         type="button"
@@ -182,6 +186,7 @@ function WallpaperFullscreen({ wallpaper, onClose }) {
 export default function WallpaperPage({ onBack }) {
   const [screenSize, setScreenSize] = useState('standard');
   const [selectedWallpaper, setSelectedWallpaper] = useState(null);
+  const pageRef = useScrollReveal();
 
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
@@ -202,7 +207,7 @@ export default function WallpaperPage({ onBack }) {
   }, [selectedWallpaper]);
 
   return (
-    <main className="snapshot-site wallpaper-store-page">
+    <main className="snapshot-site wallpaper-store-page" ref={pageRef}>
       <header className="site-header">
         <button className="wordmark wallpaper-wordmark" onClick={onBack} aria-label="Back to Snap-shot home">
           <img
@@ -222,7 +227,7 @@ export default function WallpaperPage({ onBack }) {
       </header>
 
       <section className="wallpaper-store-hero">
-        <div className="wallpaper-store-copy">
+        <div className="wallpaper-store-copy scroll-reveal-item">
           <div className="eyebrow"><span /> THE SNAPSHOT EDIT / WALLPAPER STUDIO</div>
           <h1>A little art<br />for your <em>everyday.</em></h1>
           <p>Thoughtfully captured moments, made into high-resolution wallpapers for the screen you carry everywhere.</p>
@@ -233,13 +238,13 @@ export default function WallpaperPage({ onBack }) {
       </section>
 
       <section className="wallpaper-preview-section section-rule" id="wallpaper-collection">
-        <div className="section-topline">
+        <div className="section-topline scroll-reveal-item">
           <span>01 / THE COLLECTION</span>
           <span>
             {wallpapers.length} PRODUCTS · {wallpapers.reduce((count, wallpaper) => count + wallpaper.images.length, 0)} WALLPAPERS
           </span>
         </div>
-        <div className="wallpaper-preview-heading">
+        <div className="wallpaper-preview-heading scroll-reveal-item">
           <div>
             <div className="section-topline" id="wallpaper-preview"><span>02 / MADE FOR YOUR SCREEN</span></div>
             <h2>Find your <em>favourite.</em></h2>
@@ -276,7 +281,7 @@ export default function WallpaperPage({ onBack }) {
             />
           ))}
         </div>
-        <div className="wallpaper-scroll-hint"><span>←</span> SCROLL TO EXPLORE <span>→</span></div>
+        <div className="wallpaper-scroll-hint scroll-reveal-item"><span>←</span> SCROLL TO EXPLORE <span>→</span></div>
       </section>
 
       {selectedWallpaper && (
@@ -286,7 +291,7 @@ export default function WallpaperPage({ onBack }) {
         />
       )}
 
-      <footer className="site-footer">
+      <footer className="site-footer scroll-reveal-item">
         <span>© {new Date().getFullYear()} SNAPSHOT. MADE WITH FEELING.</span>
         <button onClick={onBack}>BACK TO PORTFOLIO ↑</button>
       </footer>
