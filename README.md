@@ -35,10 +35,5 @@ npm run dev
 
 ## Project assets
 
-- `public/gallery/` — portfolio gallery photos
-- `public/Preset/` — before-and-after preset images
-- `public/Wallpaper/` — wallpaper preview images
-- `public/resource/` — downloadable preset files
-- `public/watermark/` — site logo and branding assets
 
 The portfolio photo list and category labels are defined in `src/App.jsx`. Preset products and wallpaper products are defined in `src/Preset.jsx` and `src/Wallpaper.jsx`, respectively. Shared store-page scroll reveals are implemented by `src/useScrollReveal.js`.
